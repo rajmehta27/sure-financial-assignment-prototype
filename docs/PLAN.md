@@ -1,54 +1,45 @@
-# ScorePath: prototype plan of action
+# ScorePath design notes
 
-ScorePath (working title) helps a borrower improve their credit score. It ranks what to do next, times it to the bureau reporting dates, and checks the result against the next report. Nothing in this plan is built yet except the reference model in `deck/model.js`.
+## How it works
 
-## How the prototype will work
+1. **Consent.** The user sees what is read, why and for how long. Withdrawing deletes the reports at once.
+2. **Report.** The `BureauProvider` interface supplies it. Today that is a synthetic source.
+3. **Diagnosis.** Five factor scores, plus rules that flag likely errors.
+4. **Estimate.** Each change is run through three published weight sets. The lowest and highest results form the range.
+5. **Plan.** Overdue payments come first. Other steps are ranked by estimated gain, then by lower cash.
+6. **Dispute.** A letter is drafted and the 21-day and 30-day dates are tracked.
+7. **Check.** The next report is compared with the estimate, and a miss is shown as plainly as a hit.
 
-1. **Sign in and consent.** The user sees what data is used, why, and for how long, and can withdraw at any time.
-2. **Load a report.** The user picks a synthetic borrower. No real bureau data is used.
-3. **See the diagnosis.** Five factor scores, each with a plain-language reason, plus likely errors.
-4. **Try choices.** Sliders for cash, new applications and disputes return an estimated range.
-5. **Accept a plan.** Actions are ranked by estimated gain, cash and time, with dates before the 9th, 16th, 23rd or month end.
-6. **Dispute an error.** The app drafts a letter and tracks day 21 and day 30.
-7. **Load the next report.** The app compares the estimate with the actual change and re-ranks.
+## Main decisions
 
-## Stack
+| Decision | Reason |
+|---|---|
+| Rules, not machine learning | There is no outcome data to train on. Rules can be tested and explained |
+| A range, not one number | CIBIL's formula is not public, and published guides disagree |
+| Engine with no I/O | Every rule is testable, and tests hold it to the numbers in the deck |
+| Plain SQL with `pg` | One small schema. No ORM to install or generate |
+| PostgreSQL only, no Redis | The only background job is an hourly purge |
+| One API service | One developer and one deployment, with clear modules |
 
-| Layer | Choice | Reason |
-|---|---|---|
-| Web | Next.js, TypeScript, Tailwind | Fast, accessible UI with shared types |
-| API | Fastify, Zod, OpenAPI | Validated routes with generated docs |
-| Engine | Pure TypeScript package | No I/O, so every rule is easy to test |
-| Data | PostgreSQL, Prisma | Relational data with migrations |
-| Jobs | Redis, BullMQ | Reminders, dispute deadlines, data purge |
-| Quality | Vitest, fast-check, Playwright, axe | Unit, property, end-to-end, accessibility |
-| Delivery | Docker Compose, GitHub Actions | Same setup locally and in CI |
+## Security
 
-## Repository layout
-
-```
-apps/web          Next.js interface
-apps/api          Fastify API and background jobs
-packages/engine   factors, estimates, allocator, scheduler, error rules
-packages/schemas  shared Zod schemas
-packages/db       Prisma schema, migrations, synthetic data
-deck/             presentation source and exports
-docs/             plan and design notes
-```
-
-## Phases
-
-| Phase | Build | Done when |
-|---|---|---|
-| 1. Foundation | Monorepo, schema, sign-in, consent, synthetic reports | A user can sign in and load a sample report |
-| 2. Engine | Factors, three weight sets, allocator, date scheduler | Tests reproduce every number in the deck |
-| 3. Core journey | Overview, simulator, ranked plan | A new user reaches a dated plan unaided |
-| 4. Disputes and proof | Error rules, letters, 30-day clock, outcome view | A second report updates the outcome |
-| 5. Hardening | Security review, accessibility, end-to-end tests, deployment | All checks pass and a public demo is live |
+- Email is encrypted with AES-256-GCM and looked up by HMAC. Passwords use Argon2id.
+- Only a hash of each session token is stored. Cookies are httpOnly and SameSite.
+- Every query filters by owner. A test tries each route as another user.
+- Sign-in attempts are limited per account. Other requests are limited per address.
+- The audit log is append-only, enforced by a database trigger.
 
 ## Known limits
 
-- The CIBIL formula is not public. Estimates use three published weight sets and show the spread.
-- The utilisation curve, late-mark decay and enquiry penalty are our assumptions and need calibration.
-- Real bureau access needs a licensed partner or agreement. The prototype hides this behind a `BureauProvider` interface.
-- Regulatory points in the deck came from search extracts of legal and tax publishers, not from the RBI text. Check them before quoting.
+- Estimates are not CIBIL scores. The utilisation curve, late-mark decay and enquiry penalty are assumptions that need calibrating on real outcomes.
+- The simulated next report uses the same model plus noise. It shows the feature working, not that estimates are accurate.
+- Real reports need a licensed bureau partner and legal review.
+- There are no payment reminders, password reset or email verification yet.
+- Behind a public host, make sure the proxy sets `X-Forwarded-For` itself, because the API trusts it when `TRUST_PROXY=true`.
+- Regulatory points in the deck came from search extracts of legal and tax publishers. Check them against the RBI text before quoting.
+
+## Next
+
+1. Host a public demo.
+2. Test with a screen reader and with real users.
+3. Agree bureau access, then calibrate on consented before-and-after reports.

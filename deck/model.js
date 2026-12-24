@@ -50,11 +50,13 @@ function allocate(cards, cash, step = 500) {
       }});
     best = next;
   });
-  let win = null;
-  best.forEach(s => { if (!s) return;
-    const u = utilScore(cards.map((c,i)=>({...c, bal: c.bal - s.pays[i]})));
-    if (!win || u > win.u + 1e-12) win = { u, pays: s.pays };
-  });
+  // Use every rupee: what does not fill a whole step goes to the highest-interest card.
+  const pays = best.filter(Boolean).at(-1).pays.slice();
+  let left = Math.min(cash, sum(cards.map(c=>c.bal))) - sum(pays);
+  for (const i of cards.map((_,i)=>i).sort((a,b)=>cards[b].rate-cards[a].rate)) {
+    const extra = Math.min(left, cards[i].bal - pays[i]); pays[i] += extra; left -= extra;
+  }
+  const win = { u: utilScore(cards.map((c,i)=>({...c, bal: c.bal - pays[i]}))), pays };
   return win;
 }
 const emi = (P, annual, months) => { const r = annual/1200; return P*r/(1-(1+r)**-months); };
@@ -63,9 +65,9 @@ const persona = {
   bureauScore: 684, avgAgeMonths: 50, hasSecured: false, hasUnsecured: true, enquiries6m: 3,
   lates: [{ dpd: 30, monthsAgo: 14 }, { dpd: 30, monthsAgo: 4, disputed: true }],
   cards: [
-    { name: 'Card A', limit: 100000, bal: 82000, min: 4100 },
-    { name: 'Card B', limit: 50000,  bal: 21000, min: 1050 },
-    { name: 'Card C', limit: 150000, bal: 30000, min: 1500 },
+    { name: 'Card A', limit: 100000, bal: 82000, min: 4100, rate: 42 },
+    { name: 'Card B', limit: 50000,  bal: 21000, min: 1050, rate: 36 },
+    { name: 'Card C', limit: 150000, bal: 30000, min: 1500, rate: 39 },
   ],
 };
 module.exports = { WEIGHTS, UTIL_CURVE, factors, delta, allocate, emi, pay, overall, utilScore, persona, curve };
