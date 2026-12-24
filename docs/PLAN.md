@@ -19,6 +19,7 @@
 | Engine with no I/O | Every rule is testable, and tests hold it to the numbers in the deck |
 | Plain SQL with `pg` | One small schema. No ORM to install or generate |
 | PostgreSQL only, no Redis | The only background job is an hourly purge |
+| Embedded PostgreSQL (PGlite) for local demos | Runs with only Node installed, on the same SQL |
 | One API service | One developer and one deployment, with clear modules |
 
 ## Security
@@ -40,6 +41,5 @@
 
 ## Next
 
-1. Host a public demo.
-2. Test with a screen reader and with real users.
-3. Agree bureau access, then calibrate on consented before-and-after reports.
+1. Test with a screen reader and with real users.
+2. Agree bureau access, then calibrate on consented before-and-after reports.

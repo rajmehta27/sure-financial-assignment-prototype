@@ -28,6 +28,8 @@ jobs:
       - run: pnpm typecheck
       - run: psql "$DATABASE_URL" -c 'CREATE DATABASE test'
       - run: pnpm test
+      - name: API tests on the embedded database
+        run: TEST_DATABASE_URL=embedded pnpm --filter @scorepath/api test
       - run: pnpm build
       - run: pnpm --filter @scorepath/web exec playwright install --with-deps chromium
       - name: End-to-end tests
@@ -37,3 +39,35 @@ jobs:
           pnpm --filter @scorepath/web start &
           timeout 30 sh -c 'until curl -sf localhost:3000/api/health; do sleep 1; done'
           pnpm e2e
+      - name: Demo mode
+        run: |
+          PORT=3100 pnpm demo --no-open &
+          timeout 90 sh -c 'until curl -sf localhost:3100/api/health; do sleep 1; done'
+          BASE_URL=http://localhost:3100 pnpm e2e
+
+  # The launchers people double-click, on the systems they use.
+  launcher:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start the demo and sign in
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            cmd //c start-demo.bat --no-open &
+          else
+            ./start-demo.command --no-open &
+          fi
+          for i in $(seq 240); do
+            curl -sf http://localhost:3000/api/health && break
+            sleep 2
+          done
+          curl -sf -X POST -H 'Origin: http://localhost:3000' http://localhost:3000/api/auth/demo

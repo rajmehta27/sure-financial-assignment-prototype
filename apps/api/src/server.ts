@@ -22,4 +22,4 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     await db.end();
   });
 }
-await app.listen({ port: config.PORT, host: '0.0.0.0' });
+await app.listen({ port: config.PORT, host: config.HOST });

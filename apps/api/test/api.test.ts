@@ -4,7 +4,8 @@ import { loadConfig } from '../src/config.ts';
 import { createDb, migrate, purgeExpired } from '../src/db.ts';
 
 const url = process.env.TEST_DATABASE_URL;
-if (!url) throw new Error('Set TEST_DATABASE_URL to an empty PostgreSQL database');
+if (!url)
+  throw new Error('Set TEST_DATABASE_URL to an empty PostgreSQL database, or to "embedded"');
 const config = loadConfig({ DATABASE_URL: url, APP_KEY: 'ab'.repeat(32) });
 const db = createDb(url);
 const NOW = new Date('2026-12-24T06:00:00Z');
@@ -271,7 +272,7 @@ it('serves health and OpenAPI documents', async () => {
   );
 });
 
-it('survives losing its database connections', async () => {
+it.skipIf(url === 'embedded')('survives losing its database connections', async () => {
   const client = new Client();
   await client.call('GET', '/health');
   const admin = createDb(url);

@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter ./apps/* dev",
+    "demo": "node scripts/demo.mjs",
     "build": "pnpm --filter @scorepath/web build",
     "db:migrate": "pnpm --filter @scorepath/api migrate",
     "typecheck": "pnpm -r typecheck",

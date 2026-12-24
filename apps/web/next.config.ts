@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   transpilePackages: ['@scorepath/engine', '@scorepath/schemas'],
   poweredByHeader: false,
+  distDir: process.env.NEXT_DIST_DIR ?? '.next',
   devIndicators: false,
   // Same-origin API calls keep the session cookie first-party.
   rewrites: async () => [
