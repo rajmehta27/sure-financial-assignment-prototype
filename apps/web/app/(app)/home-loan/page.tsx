@@ -97,7 +97,7 @@ export default function HomeLoan() {
           <p className="mt-4 text-muted">
             These are common guidelines, not a lender’s rules.
             {ready
-              ? ' In the full product, this is where Sure would take over the rate negotiation.'
+              ? ' In the full product, this is where Sure Financial would take over the rate negotiation.'
               : ' Asking your current lender for a lower rate does not usually need a new credit check.'}
           </p>
         </section>

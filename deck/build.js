@@ -52,7 +52,7 @@ sec('Opening');
 { const s = pres.addSlide({ masterName:'DARK', sectionTitle:section }); s._dark = true;
   s.addText('ScorePath', { placeholder:'title' });
   s.addText('The next best action for a better credit score, with proof that it worked', { placeholder:'body' });
-  T(s, 'Full-stack intern assignment  |  Raj Mehta', .8,6.5,6.5,.4,{ color:LINE, fontSize:14 });
+  T(s, 'Full-stack intern assignment for Sure Financial  |  Raj Mehta', .8,6.5,6.5,.4,{ color:LINE, fontSize:14 });
   gauge(s, 7.9,1.35,4.7, [[180,222,RED],[224,276,GOLD],[278,360,SAGE]], String(p.bureauScore), 'sample borrower, today', 66);
   T(s, `Estimated ${p.bureauScore+D.all.low} to ${p.bureauScore+D.all.high} after three actions`, 7.9,4.75,4.7,.4,{ align:'center', color:W, bold:true, fontSize:16 });
   T(s, 'Synthetic example. Model estimate, not a bureau score.', 7.9,5.17,4.7,.3,{ align:'center', color:LINE, fontSize:12 });
@@ -62,7 +62,7 @@ sec('Opening');
    'Summary slide. If the reviewer reads only one slide, it should be this one.');
   [['1','The gap','183 million Indians have checked their own CIBIL score. Nearly 45% of those who monitor improved it within six months, so more than half did not.'],
    ['2','The solution','ScorePath reads a credit report, ranks actions by estimated gain, cost and speed, times them to bureau reporting dates, then compares the next report with the estimate.'],
-   ['3','Why it fits Sure','Better credit helps a borrower qualify for a cheaper home loan. ScorePath prepares borrowers for the rate negotiation that Sure already runs.']]
+   ['3','Why it fits Sure Financial','Better credit helps a borrower qualify for a cheaper home loan. ScorePath prepares borrowers for the rate negotiation that Sure Financial already runs.']]
    .forEach(([a,h,b],i)=>{ const y=1.75+i*1.62; dot(s,a,.6,y+.03); T(s,[hd(h),{text:b,options:{fontSize:16}}],1.35,y,6.35,1.45); });
   box(s,8.35,1.7,4.38,4.75,PINE);
   [['183M','people monitor their CIBIL score'],['4','bureau reporting dates every month'],[inr(saveM),'lower EMI from a 0.5 point rate cut on a ₹50 lakh, 20-year loan']]
@@ -91,13 +91,13 @@ sec('Problem and opportunity');
    ['Stay honest','A reporting date is not a score date. The bureau still has to process the file, so we show a window.']]
    .forEach(([a,b],i)=>{ const x=.6+i*4.14; T(s,[hd(a,GRN),{text:b,options:{fontSize:15}}],x,4.8,3.8,1.7); }); }
 
-{ const s = slide(`Half a point off a home loan rate is worth about ${inr(saveM)} a month`, 'EMI computed for ₹50 lakh over 240 months. Sources 5 and 6: SBI card rates vary by CIBIL score; Sure cites a 0.5% gap as worth a transfer.',
+{ const s = slide(`Half a point off a home loan rate is worth about ${inr(saveM)} a month`, 'EMI computed for ₹50 lakh over 240 months. Sources 5 and 6: SBI card rates vary by CIBIL score; Sure Financial cites a 0.5% gap as worth a transfer.',
    'The rates are illustrative. The arithmetic is standard reducing-balance EMI. No claim is made that a given score guarantees a given rate.');
   const rs=[8,8.25,8.5,8.75,9];
   s.addChart(pres.charts.BAR,[{name:'Monthly EMI',labels:rs.map(r=>r.toFixed(2)+'%'),values:rs.map(r=>Math.round(E(r)))}],{x:.6,y:1.6,w:7.2,h:5.0,barDir:'col',barGapWidthPct:55,chartColors:[GRN],...chartText,showValue:true,dataLabelPosition:'outEnd',dataLabelFormatCode:'"₹"#,##0',valAxisHidden:true,valAxisMinVal:0,valGridLine:{style:'none'},showLegend:false,showTitle:true,title:'Monthly EMI by interest rate, ₹50 lakh over 20 years',titleFontFace:'+mn-lt',titleFontSize:14,titleColor:INK,altText:'EMI rises with the interest rate'});
   box(s,8.3,1.7,4.43,2.05,PINE); T(s,inr(saveT/1e5*1e5).replace(/,\d+$/,m=>m),8.6,1.85,3.9,.85,{fontSize:42,bold:true,color:GOLD,valign:'middle'});
   T(s,'less interest over the full term at 8.50% than at 9.00%',8.6,2.75,3.9,.75,{color:W,fontSize:15});
-  T(s,[hd('The link to Sure'),{text:'Sure helps borrowers renegotiate or transfer home loans.',options:{bullet:true,fontSize:15,breakLine:true,paraSpaceAfter:6}},{text:'A borrower with a weak profile gets less out of that conversation.',options:{bullet:true,fontSize:15,breakLine:true,paraSpaceAfter:6}},{text:'ScorePath gets them ready, then hands them over at the right time.',options:{bullet:true,fontSize:15}}],8.3,4.1,4.43,2.5); }
+  T(s,[hd('The link to Sure Financial'),{text:'Sure Financial helps borrowers renegotiate or transfer home loans.',options:{bullet:true,fontSize:15,breakLine:true,paraSpaceAfter:6}},{text:'A borrower with a weak profile gets less out of that conversation.',options:{bullet:true,fontSize:15,breakLine:true,paraSpaceAfter:6}},{text:'ScorePath gets them ready, then hands them over at the right time.',options:{bullet:true,fontSize:15}}],8.3,4.1,4.43,2.5); }
 
 { const s = slide('Three kinds of borrower need three different plans', 'Segments are our product hypothesis, to be tested in user interviews.');
   [['Repair','“I have a late mark or a settled loan”',RED,W,['Check every entry for errors','Clear overdue amounts first','Dispute what is wrong'],'Overdue accounts at zero'],
@@ -127,7 +127,7 @@ sec('Solution');
   const r=(a,b,c,k)=>[{text:a,options:{bold:true}},{text:b,options:{color:b==='Listed'?INK:MUT}},{text:c,options:k?{bold:true,color:GRN}:{}}];
   s.addTable([[th('Capability'),th('OneScore listing'),th('ScorePath prototype')],
    r('Score, accounts and change alerts','Listed','Included as a baseline'),r('What-if simulator','Listed','Included, shows a range instead of one number'),r('Step-by-step score planner','Listed','Ranks by estimated gain, cash and time',1),
-   r('Payments timed to reporting dates','Not listed','Uses the 9th, 16th, 23rd and last day',1),r('Reporting an inaccuracy','Listed','Adds a 30-day clock and drafted letters',1),r('Estimate checked against result','Not listed','Shown to the user after every new report',1),r('Home loan rate readiness','Not listed','Hands ready borrowers to Sure',1)],
+   r('Payments timed to reporting dates','Not listed','Uses the 9th, 16th, 23rd and last day',1),r('Reporting an inaccuracy','Listed','Adds a 30-day clock and drafted letters',1),r('Estimate checked against result','Not listed','Shown to the user after every new report',1),r('Home loan rate readiness','Not listed','Hands ready borrowers to Sure Financial',1)],
    {x:.6,y:1.65,w:12.13,colW:[4.2,2.63,5.3],rowH:.58,fontSize:15,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.04,.12,.04,.12],objectName:'Comparison table'}); }
 
 sec('Engine');
@@ -225,13 +225,13 @@ sec('Plan');
 { const s = slide('Success means verified improvement, not app opens', 'Metrics are proposals. Baselines come from the pilot.');
   box(s,.6,1.65,5.2,4.9,PINE);
   T(s,[{text:'North star',options:{fontSize:16,color:LINE,breakLine:true,paraSpaceAfter:10}},{text:'Share of users with a verified score gain within 90 days',options:{fontSize:30,bold:true,color:W,breakLine:true,paraSpaceAfter:16}},{text:'Measured from a new bureau report, against a comparison group. About 45% of monitors improve in six months anyway, so the raw share is not enough.',options:{fontSize:16,color:LINE}}],.95,1.95,4.5,4.3,{valign:'middle'});
-  [['Activation','Users who finish their first action within 7 days'],['Accuracy','Actual changes that fall inside the estimated range'],['Disputes','Errors corrected within the 30-day limit'],['Business value','Rate-ready borrowers handed to Sure who get a lower rate'],['Guardrail','Missed payments and complaints must not rise']]
+  [['Activation','Users who finish their first action within 7 days'],['Accuracy','Actual changes that fall inside the estimated range'],['Disputes','Errors corrected within the 30-day limit'],['Business value','Borrowers Sure Financial helps to a lower rate'],['Guardrail','Missed payments and complaints must not rise']]
    .forEach(([a,b],i)=>{ const y=1.75+i*.98; dot(s,String(i+1),6.3,y,.5,i===4?RED:GRN); T(s,[{text:a,options:{bold:true,fontSize:18,breakLine:true}},{text:b,options:{fontSize:15,color:MUT}}],7.05,y-.06,5.68,.8); }); }
 
 { const s = pres.addSlide({ masterName:'DARK', sectionTitle:section }); s._dark=true;
   s.addText('Rank the action, time it, prove it', { placeholder:'title' });
   s.addText('The working prototype reproduces every estimate in this deck. Its tests check them.', { placeholder:'body' });
-  T(s,'Raj Mehta  |  Full-stack intern assignment',.8,6.5,6.5,.4,{color:LINE,fontSize:14});
+  T(s,'Raj Mehta  |  Full-stack intern assignment for Sure Financial',.8,6.5,6.5,.4,{color:LINE,fontSize:14});
   [['Rank','Free, high-impact fixes come before spending cash'],['Time','Payments land before the bureau reporting date'],['Prove','Each estimate is checked against the next report']].forEach(([a,b],i)=>{ const y=1.75+i*1.45; dot(s,String(i+1),8.1,y,.8,GOLD,INK,24); T(s,[{text:a,options:{bold:true,fontSize:22,color:W,breakLine:true}},{text:b,options:{fontSize:16,color:LINE}}],9.2,y-.05,3.5,1.15); }); }
 
 { const s = slide('Sources', 'Read as search extracts in December 2026; original pages could not be opened from the build environment. Recheck key figures before quoting.');
@@ -240,7 +240,7 @@ sec('Plan');
    ['RBI, credit information reporting amendment, 4 December 2025','https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13189'],
    ['RBI, ₹100 a day compensation framework, 26 October 2023','https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12554'],
    ['Finfod, home loan interest rates, 21 December 2026','https://www.finfod.com/rates/home-loan-interest-rates'],
-   ['Sure, home loan platform and blog','https://www.sure.financial/'],
+   ['Sure Financial, home loan platform and blog','https://www.sure.financial/'],
    ['Bajaj Finserv, how to calculate CIBIL score for a home loan','https://www.bajajfinserv.in/how-to-calculate-cibil-score-for-home-loan'],
    ['BankBazaar, CIBIL score calculation','https://www.bankbazaar.com/cibil/cibil-score-calculation.html'],
    ['Paytm, how the CIBIL score is calculated','https://paytm.com/blog/credit-score/how-cibil-score-is-calculated-key-factors-determining-your-creditworthiness-2/'],

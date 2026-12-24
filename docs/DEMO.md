@@ -22,7 +22,7 @@ If anything goes wrong, play `docs/scorepath-demo.webm`. It opens in Chrome, Edg
 | Mark the card payment done | "It is dated to land before the bureau's next reporting date." |
 | **Prepare the letter**, set a date over 30 days ago, tick the box, create it | "It writes the letter and tracks the 30-day limit. After that, ₹100 a day may be owed." |
 | **My plan**, then **Simulate the next report** | "This is the part I care about most. The app checks its own estimate and says so if it missed." |
-| **Home loan** | "Half a point on a ₹50 lakh loan is about ₹1,595 a month. This is where Sure would take over." |
+| **Home loan** | "Half a point on a ₹50 lakh loan is about ₹1,595 a month. This is where Sure Financial would take over." |
 
 Withdraw consent or choose another borrower in **Privacy** to start again.
 
