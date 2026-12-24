@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: scorepath
+      POSTGRES_PASSWORD: scorepath
+      POSTGRES_DB: scorepath
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U scorepath']
+      interval: 2s
+      retries: 20
+  api:
+    build: { context: ., target: api }
+    environment:
+      DATABASE_URL: postgres://scorepath:scorepath@db:5432/scorepath
+      APP_KEY: ${APP_KEY:?Run "cp .env.example .env" and set APP_KEY}
+      WEB_ORIGIN: http://localhost:3000
+      TRUST_PROXY: 'true'
+    depends_on:
+      db: { condition: service_healthy }
+  web:
+    build: { context: ., target: web }
+    ports: ['3000:3000']
+    depends_on: [api]
+volumes:
+  db:

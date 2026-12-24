@@ -112,8 +112,8 @@ sec('Problem and opportunity');
   T(s,[hd('Our design response',INK,20),{text:'Run all three and show the spread as a range. The real bureau score stays the anchor.',options:{fontSize:16}}],8.7,4.95,4.03,1.5); }
 
 sec('Solution');
-{ const s = slide('ScorePath closes the loop from report to proven result', 'Product design. Prototype uses synthetic credit reports only.');
-  [['Read','Import a report with consent and turn it into clean account data'],['Diagnose','Score five factors, flag likely errors, explain each in plain words'],['Rank','Order actions by estimated gain, cash needed and time to show'],['Act','Payment dates, reminders and ready-to-send dispute letters'],['Verify','Compare the next report with the estimate and re-rank']]
+{ const s = slide('ScorePath closes the loop from report to proven result', 'Built and working in the prototype, using synthetic credit reports only.');
+  [['Read','Import a report with consent and turn it into clean account data'],['Diagnose','Score five factors, flag likely errors, explain each in plain words'],['Rank','Order actions by estimated gain, cash needed and time to show'],['Act','Payment dates, dispute letters and a 30-day deadline tracker'],['Verify','Compare the next report with the estimate and re-rank']]
    .forEach(([a,b],i)=>{ const x=.6+i*2.49; dot(s,String(i+1),x+.72,1.9,.85,i===2?GOLD:GRN,i===2?INK:W,26); if(i<4) arrow(s,x+1.72,2.325,x+3.06,2.325,SAGE);
     T(s,[{text:a,options:{bold:true,fontSize:20,align:'center',breakLine:true,paraSpaceAfter:6}},{text:b,options:{fontSize:14,align:'center',color:MUT}}],x,2.95,2.3,1.75); });
   box(s,.6,4.95,12.13,1.6,PINE);
@@ -122,14 +122,14 @@ sec('Solution');
 { const s = slide('Simulators and planners already exist; ranking, timing and dispute tracking are our edge', 'Source 10: public OneScore app listings. We did not test the app, so “not listed” does not mean “not available”.',
    'Be candid if asked: this comparison is from public listings. A hands-on teardown is a sensible next step.');
   const r=(a,b,c,k)=>[{text:a,options:{bold:true}},{text:b,options:{color:b==='Listed'?INK:MUT}},{text:c,options:k?{bold:true,color:GRN}:{}}];
-  s.addTable([[th('Capability'),th('OneScore listing'),th('ScorePath design')],
+  s.addTable([[th('Capability'),th('OneScore listing'),th('ScorePath prototype')],
    r('Score, accounts and change alerts','Listed','Included as a baseline'),r('What-if simulator','Listed','Included, shows a range instead of one number'),r('Step-by-step score planner','Listed','Ranks by estimated gain, cash and time',1),
    r('Payments timed to reporting dates','Not listed','Uses the 9th, 16th, 23rd and last day',1),r('Reporting an inaccuracy','Listed','Adds a 30-day clock and drafted letters',1),r('Estimate checked against result','Not listed','Shown to the user after every new report',1),r('Home loan rate readiness','Not listed','Hands ready borrowers to Sure',1)],
    {x:.6,y:1.65,w:12.13,colW:[4.2,2.63,5.3],rowH:.58,fontSize:15,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.04,.12,.04,.12],objectName:'Comparison table'}); }
 
 sec('Engine');
 { const s = slide('The estimator is transparent: five factors, three weight sets, one range', 'Curve and decay constants are our assumptions. They need calibration on consented before-and-after reports.',
-   'Implemented and run in deck/model.js. Constants are declared assumptions.');
+   'Implemented in packages/engine and mirrored in deck/model.js. Constants are declared assumptions.');
   const cols=[['Report data',['Late payments and age','Balance and limit per card','Age of accounts','Secured and unsecured','Enquiries, last 6 months'],MIST,INK],['Factor score, 0 to 1',['Late mark fades with time','Utilisation curve, 0 to 100%','Average age ÷ 7 years','Both types 1.0, one type 0.5','Minus 0.15 per enquiry'],LINE,INK]];
   cols.forEach(([t,l,f,c],i)=>{ const x=.6+i*3.45; T(s,t,x,1.65,2.95,.35,{bold:true,fontSize:16}); l.forEach((q,k)=>{ node(s,q,x,2.12+k*.56,2.95,.46,f,c,14); if(!i) arrow(s,x+2.99,2.35+k*.56,x+3.41,2.35+k*.56,SAGE); }); });
   T(s,'Weight sets',7.5,1.65,2.2,.35,{bold:true,fontSize:16});
@@ -147,44 +147,39 @@ sec('Engine');
   s.addTable([[th('Action'),th('Points'),th('Cash')],['Dispute error',rng(D.dispute),'None'],['Pause applications',rng(D.calm),'None'],['Pay down cards',rng(D.pay),'₹40,000'],[{text:'All three',options:{bold:true}},{text:rng(D.all),options:{bold:true}},{text:'₹40,000',options:{bold:true}}]],{x:8.5,y:1.7,w:4.23,colW:[1.75,1.43,1.05],rowH:.46,fontSize:14,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.03,.08,.03,.08],objectName:'Action table'});
   T(s,[hd('What this changes'),{text:'A generic app would say “pay down your cards”. The ranked plan starts with a free dispute and holds off new applications, then uses cash.',options:{fontSize:15}}],8.5,4.45,4.23,2.1); }
 
-{ const s = slide('Splitting cash cleverly adds only about 2 points, so the product leads with ranking', 'Computed in deck/model.js; allocator matches brute-force search on a ₹500 grid. Utilisation shown for cards A / B / C.',
+{ const s = slide('Splitting cash cleverly adds only 2 to 3 points, so the product leads with ranking', 'Computed by the engine; property tests check it is never worse than brute-force search on a ₹500 grid. Utilisation shown for cards A / B / C.',
    'This is a deliberately candid slide. We tested our own idea and it was weaker than expected, so it became a supporting feature.');
   const f=(name,pays,b)=>{ const q=M.pay(p,pays); return [name, inr(pays.reduce((a,c)=>a+c,0)), pays.map(v=>inr(v)).join(' / '), q.cards.map(c=>Math.round(c.bal/c.limit*100)+'%').join(' / '), rng(M.delta(p,q))].map(t=>({text:t,options:{bold:!!b,...(b?{fill:{color:LINE}}:{})}})); };
   s.addTable([[th('Strategy'),th('Cash'),th('Paid to A / B / C'),th('Utilisation after'),th('Est. points')],f('Minimum dues only',minOnly),f('Fullest card first',hi),f('Equal split',equal),f('ScorePath allocator',opt,1)],{x:.6,y:1.7,w:12.13,colW:[2.7,1.4,3.6,2.63,1.8],rowH:.56,fontSize:15,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.04,.12,.04,.12],objectName:'Allocation table'});
-  [['How it works','An exact knapsack solver tries every ₹500 split. Minimum dues are always covered first, because a missed due hurts most.'],['What we learned','How much is paid matters far more than how it is split. We tested our own idea and scaled it back.'],['What the user sees','A suggested split, plus a note when paying the highest-interest card first would save more money.']]
+  [['How it works','An exact knapsack solver covers every ₹500 split. Minimum dues are always covered first, because a missed due hurts most.'],['What we learned','How much is paid matters far more than how it is split. We tested our own idea and scaled it back.'],['What the user sees','A suggested split, plus a note when paying the highest-interest card first would save more money.']]
    .forEach(([a,b],i)=>T(s,[hd(a,GRN),{text:b,options:{fontSize:15}}],.6+i*4.14,4.85,3.8,1.75)); }
 
 { const s = slide('A wrong entry has a legal deadline, and ScorePath runs the clock', 'Source 4: RBI framework on compensation for delayed updating of credit information, October 2023, as reported by Taxmann, Business Today and Probe42.');
   box(s,.6,1.65,12.13,2.6,MIST); s.addShape(S.line,{x:2.0,y:2.8,w:9.3,h:0,line:{color:SAGE,width:3},objectName:'Dispute line'});
   [[2.0,'Day 0','Complaint filed',GRN,W],[5.8,'Day 21','Lender must send corrected data',GOLD,INK],[8.4,'Day 30','Deadline to resolve',RED,W],[11.3,'After','₹100 for each day of delay',PINE,W]].forEach(([x,a,b,c,tc],i)=>{ dot(s,String(i+1),x-.24,2.56,.48,c,tc,15); const tx=x-1.15; T(s,a,tx,2.05,2.3,.35,{align:'center',bold:true,fontSize:16}); T(s,b,tx,3.2,2.3,.7,{align:'center',fontSize:14}); });
-  [['Detect','Rules flag duplicate accounts, closed loans still shown open, balances above the limit, and late marks the user does not recognise.'],['Draft','A letter is filled in from the account data. The user confirms every fact before sending. We never dispute correct entries.'],['Track','Reminders at day 21 and day 30, the compensation due so far, and the route to the RBI Ombudsman.']]
+  [['Detect','Rules flag duplicate accounts, closed loans still shown open, balances above the limit, and late marks the user does not recognise.'],['Draft','A letter is filled in from the account data. The user confirms every fact before sending. We never dispute correct entries.'],['Track','Day 21 and day 30 dates, the compensation due so far, and the route to the RBI Ombudsman.']]
    .forEach(([a,b],i)=>T(s,[hd(a,GRN),{text:b,options:{fontSize:15}}],.6+i*4.14,4.65,3.8,1.9)); }
 
 sec('Prototype and engineering');
-{ const s = slide('The prototype walks one borrower from diagnosis to a dated plan', 'Interface concept with synthetic data. The working build will replace these mock-ups.',
-   'Demo path: sign in, load sample report, view diagnosis, move the simulator, accept the plan, open the dispute, load next report.');
-  const scr=(i,t,cap)=>{ const x=.6+i*4.14; box(s,x,1.6,3.85,4.35,W,{line:SAGE,r:.05}); s.addShape(S.rect,{x:x+.02,y:1.68,w:3.81,h:.42,fill:{color:PINE},line:{type:'none'},objectName:`Bar ${i}`}); T(s,t,x+.2,1.68,3.4,.42,{color:W,bold:true,fontSize:13,valign:'middle'}); T(s,cap,x,6.08,3.85,.6,{fontSize:14}); return x+.2; };
-  let x=scr(0,'Overview','1. See the score and what is holding it back');
-  gauge(s,x+.72,2.2,2.0,[[180,222,RED],[224,276,GOLD],[278,360,SAGE]],'684','of 900',24);
-  const F=M.factors(p); [['Payments',F.pay],['Utilisation',F.util],['Age',F.age],['Mix',F.mix],['New credit',F.fresh]].forEach(([l,v],k)=>{ const y=3.85+k*.4; T(s,l,x,y,1.1,.3,{fontSize:12,valign:'middle'}); box(s,x+1.15,y+.08,1.75,.14,LINE,{square:1}); box(s,x+1.15,y+.08,1.75*v,.14,v<.56?RED:v<.6?GOLD:GRN,{square:1}); T(s,Math.round(v*100)+'',x+2.98,y,.45,.3,{fontSize:12,bold:true,align:'right',valign:'middle'}); });
-  x=scr(1,'What if?','2. Test choices before making them');
-  [['Pay to cards','₹40,000',.7],['New applications','0 in 6 months',.02],['Resolve dispute','Yes',1]].forEach(([l,v,q],k)=>{ const y=2.3+k*.72; T(s,l,x,y,1.7,.3,{fontSize:12}); T(s,v,x+1.6,y,1.85,.3,{fontSize:12,bold:true,align:'right'}); box(s,x,y+.38,3.45,.07,LINE,{square:1}); box(s,x,y+.38,Math.max(.05,3.45*q),.07,GRN,{square:1}); dot(s,'',x+Math.min(3.25,3.45*q),y+.315,.2,GRN); });
-  box(s,x,4.6,3.45,1.15,MIST); T(s,'Estimated score',x+.2,4.7,3,.28,{fontSize:12,color:MUT}); T(s,`${684+D.all.low} to ${684+D.all.high}`,x+.2,4.95,3.1,.45,{fontSize:24,bold:true,color:GRN}); T(s,'An estimate, not a promise',x+.2,5.42,3.1,.25,{fontSize:11,color:MUT});
-  x=scr(2,'My plan','3. Follow dated steps, then check the result');
-  [['Today','Send dispute for wrong late mark',rng(D.dispute),RED,W],['By the 15th',`Pay ${inr(opt[0])} to Card A`,'Before the 16th',GOLD,INK],['By the 15th',`Pay ${inr(opt[1])} to Card B`,`Plus ${inr(opt[2])} minimum on Card C`,GOLD,INK],['Six months','No new applications',rng(D.calm),GRN,W]].forEach(([a,b,c,f,tc],k)=>{ const y=2.25+k*.9; box(s,x,y,3.45,.8,MIST); dot(s,String(k+1),x+.12,y+.2,.4,f,tc,13); T(s,[{text:a,options:{fontSize:11,color:MUT,breakLine:true}},{text:b,options:{fontSize:13,bold:true,breakLine:true}},{text:c,options:{fontSize:11,color:GRN}}],x+.65,y+.05,2.75,.72,{valign:'middle'}); }); }
+{ const s = slide('The working prototype goes from report to checked result', 'Screenshots from the running app on a phone-sized screen, with synthetic data. The next report is simulated, so it does not prove real-world accuracy.',
+   'Demo path: Try the demo, agree, choose Asha, What if?, My plan, Prepare the letter, Simulate the next report.');
+  [['overview','See what is holding the score back','Overview screen showing a score of 684'],['what-if','Test choices before making them','Simulator showing an estimate of 803 to 816'],['plan','Follow ranked, dated steps','Plan starting with a free dispute'],['result','Compare the result with the estimate','Result screen comparing actual change with the estimate']].forEach(([f,c,alt],i)=>{ const x=.6+i*3.11;
+    s.addImage({path:`${__dirname}/../docs/screenshots/${f}.png`,x,y:1.75,w:2.8,h:3.167,altText:alt,objectName:`Screenshot ${i+1}`});
+    s.addShape(S.rect,{x,y:1.75,w:2.8,h:3.167,fill:{color:W,transparency:100},line:{color:LINE,width:1},objectName:`Frame ${i+1}`});
+    dot(s,String(i+1),x,5.25,.45); T(s,c,x+.6,5.22,2.15,.8,{fontSize:15,bold:true}); }); }
 
-{ const s = slide('A modular monolith keeps the engine pure and bureaus swappable', 'Target architecture for the prototype build.',
+{ const s = slide('A modular monolith keeps the engine pure and bureaus swappable', 'Architecture as built. A licensed bureau connection is future work.',
    'Why a monolith: one developer, one deployable, clear module boundaries. Modules can be split out later if load requires it.');
   const lane=(y,h,t)=>{ box(s,.6,y,12.13,h,MIST); T(s,t,.8,y,1.5,h,{bold:true,fontSize:15,valign:'middle'}); };
   lane(1.6,.95,'Client'); lane(2.85,1.75,'API'); lane(4.9,.95,'Data');
   node(s,'Next.js web app, TypeScript, Tailwind',2.5,1.78,5.1,.6,PINE,W,15,{bold:true}); node(s,'Shared Zod schemas',7.9,1.78,2.3,.6,W,INK,14); node(s,'Accessible, mobile first',10.45,1.78,2.1,.6,W,INK,13);
-  ['Auth and consent','Report import','Planner','Disputes','Reminders'].forEach((t,i)=>node(s,t,2.5+i*2.03,3.0,1.9,.6,GRN,W,14,{bold:true}));
+  ['Auth and consent','Report import','Planner','Disputes','Data purge'].forEach((t,i)=>node(s,t,2.5+i*2.03,3.0,1.9,.6,GRN,W,14,{bold:true}));
   node(s,'Score engine: pure TypeScript package with no I/O, versioned rules',2.5,3.8,6.0,.62,GOLD,INK,15,{bold:true}); node(s,'BureauProvider interface',8.65,3.8,3.9,.62,W,INK,14,{bold:true});
-  node(s,'PostgreSQL with Prisma',2.5,5.08,2.9,.6,W,INK,14,{bold:true}); node(s,'Redis and BullMQ jobs',5.6,5.08,2.9,.6,W,INK,14,{bold:true}); node(s,'Synthetic now',8.65,5.08,1.87,.6,GRN,W,13,{bold:true}); node(s,'Licensed later',10.68,5.08,1.87,.6,LINE,INK,13,{bold:true});
-  arrow(s,5.05,2.4,5.05,2.98); arrow(s,3.95,4.62,3.95,5.06); arrow(s,7.05,4.62,7.05,5.06); arrow(s,9.58,4.44,9.58,5.06); arrow(s,11.6,4.44,11.6,5.06);
-  [['Fastify API','Typed routes, schema validation, OpenAPI docs'],['Delivery','Docker Compose locally, GitHub Actions for checks'],['Observability','Structured logs without personal data, health checks']].forEach(([a,b],i)=>T(s,[{text:a+': ',options:{bold:true}},{text:b}],.6+i*4.14,6.08,3.85,.6,{fontSize:14})); }
+  node(s,'PostgreSQL: reports, plans, disputes, audit log',2.5,5.08,6.0,.6,W,INK,14,{bold:true}); node(s,'Synthetic now',8.65,5.08,1.87,.6,GRN,W,13,{bold:true}); node(s,'Licensed later',10.68,5.08,1.87,.6,LINE,INK,13,{bold:true});
+  arrow(s,5.05,2.4,5.05,2.98); arrow(s,5.5,4.62,5.5,5.06); arrow(s,9.58,4.44,9.58,5.06); arrow(s,11.6,4.44,11.6,5.06);
+  [['Fastify API','Typed routes, schema validation, OpenAPI docs'],['Delivery','Docker Compose locally, GitHub Actions for checks'],['Observability','Structured logs with cookies redacted, health check']].forEach(([a,b],i)=>T(s,[{text:a+': ',options:{bold:true}},{text:b}],.6+i*4.14,6.08,3.85,.6,{fontSize:14})); }
 
-{ const s = slide('Every estimate is stored with its inputs, so it can be checked later', 'Schema and API contract for the prototype. Amounts are stored as integer paise.');
+{ const s = slide('Every estimate is stored with its inputs, so it can be checked later', 'Schema and main routes as built. Accounts are stored inside the report as JSON. Amounts are integer paise.');
   T(s,'Core data model',.6,1.6,6,.35,{bold:true,fontSize:18});
   const ent=(t,l,x,y,f=PINE)=>{ box(s,x,y,1.95,1.3,MIST); node(s,t,x,y,1.95,.4,f,W,13,{bold:true}); T(s,l,x+.12,y+.46,1.75,.8,{fontSize:12}); };
   ent('User','id, encrypted email\nlocale',.6,2.1); ent('Consent','purpose, granted\nexpires, revoked',.6,4.1); ent('Report','bureau, pulled at\nscore, consent',3.0,2.1); ent('Account','type, limit, balance\npayment history',5.4,2.1); ent('Plan','actions, low, high\nengine version',3.0,4.1,GRN); ent('Dispute','account, reason\nfiled, due, status',5.4,4.1);
@@ -198,30 +193,30 @@ sec('Prototype and engineering');
    'If ScorePath is not itself an RBI specified user, it must work through a bureau agreement or partner.');
   s.addTable([[th('Rule'),th('What it asks for'),th('How the design handles it')],
    ['Bureau access','Consent-based sharing under an agreement with the bureau','Synthetic data now. A licensed partner sits behind the BureauProvider interface'],
-   ['Retention','Shared credit data kept for at most six months, or until consent ends','Expiry date on every report and a daily purge job'],
-   ['Access alerts','Bureau alerts the consumer by SMS or email when a specified user reads the report','Tell the user to expect the alert before each pull'],
+   ['Retention','Shared credit data kept for at most six months, or until consent ends','Expiry date on every report and an hourly purge job'],
+   ['Access alerts','Bureau alerts the consumer by SMS or email when a specified user reads the report','Not needed for synthetic data. Warn the user before each real pull'],
    ['DPDP Rules 2025','Clear, separate notice for each purpose; duties apply from May 2027','Itemised consent screen and one-tap withdrawal']],
    {x:.6,y:1.65,w:12.13,colW:[2.0,4.9,5.23],rowH:[.42,.62,.62,.62,.62],fontSize:14,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.04,.12,.04,.12],objectName:'Compliance table'});
-  [['Protect','TLS, field-level AES-256-GCM for identifiers, Argon2id password hashes'],['Restrict','Ownership check on every query, rate limits, short sessions in httpOnly cookies'],['Record','Append-only audit log of each access, with PAN and phone masked in logs']]
+  [['Protect','AES-256-GCM for email, Argon2id for passwords, only hashed session tokens stored'],['Restrict','Ownership check on every query, rate limits, 12-hour sessions in httpOnly cookies'],['Record','Append-only audit log of consents, imports, plans and disputes, with no personal details']]
    .forEach(([a,b],i)=>T(s,[hd(a,GRN),{text:b,options:{fontSize:14}}],.6+i*4.14,5.15,3.8,1.45)); }
 
-{ const s = slide('Quality gates test the money, the maths and the promises', 'Targets for the working build. Only the allocator check and the sample estimates have been run so far.');
-  T(s,'How we will test',.6,1.6,6,.4,{bold:true,fontSize:20});
-  [['Engine','Property tests: paying more never lowers the estimate; allocations never exceed cash or balance'],['API','Integration tests on a real PostgreSQL; one user can never read another user’s data'],['Journey','Playwright: report to plan to dispute to outcome, on mobile and desktop'],['Access','Automated WCAG 2.2 AA checks and full keyboard use']]
+{ const s = slide('Quality gates test the money, the maths and the promises', 'All checks passed on the final build: 32 engine tests, 12 API tests and 10 browser runs (5 journeys on 2 screen sizes).');
+  T(s,'How it is tested',.6,1.6,6,.4,{bold:true,fontSize:20});
+  [['Engine','Property tests: paying more never lowers the estimate; allocations never exceed cash or balance'],['API','Integration tests on a real PostgreSQL; one user can never read another user’s data'],['Journey','Playwright: report to plan to dispute to outcome, on mobile and desktop'],['Access','Automated WCAG 2.2 AA scan of every screen. Manual screen reader testing is still to do']]
    .forEach(([a,b],i)=>{ const y=2.2+i*1.1; dot(s,String(i+1),.6,y,.45); T(s,[{text:a,options:{bold:true,fontSize:16,breakLine:true}},{text:b,options:{fontSize:14,color:MUT}}],1.25,y-.05,5.2,.95); });
   box(s,7.0,1.6,5.73,4.95,PINE);
   T(s,[hd('What we will not claim',GOLD,20),...['Estimates are not CIBIL scores and may be wrong','Constants are assumptions until calibrated on real outcomes','No guaranteed gains, and no removal of correct entries','Synthetic data proves the software, not the real-world effect'].map((t,i)=>({text:t,options:{bullet:true,fontSize:19,color:W,breakLine:i<3,paraSpaceAfter:14}}))],7.35,1.85,5.05,4.45,{valign:'middle'}); }
 
 sec('Plan');
-{ const s = slide('The build ships a usable slice at every phase', 'Phases are ordered by dependency. Each ends with a working demo.');
-  s.addTable([[th('Phase'),th('What gets built'),th('Done when')],
-   ['1. Foundation','Monorepo, database schema, sign-in, consent, synthetic report generator','A user can sign in and load a sample report'],
-   ['2. Engine','Factor scores, three weight sets, allocator, reporting-date scheduler','Tests reproduce every number in this deck'],
-   ['3. Core journey','Overview, simulator and ranked plan screens','A new user reaches a dated plan unaided'],
-   ['4. Disputes and proof','Error rules, letters, 30-day clock, estimate v actual','A second report updates the outcome view'],
-   ['5. Hardening','Security review, accessibility, end-to-end tests, deployment, README','All checks pass and a public demo is live']].map((r,i)=>i?[{text:r[0],options:{bold:true,color:GRN}},r[1],r[2]]:r),
-   {x:.6,y:1.65,w:12.13,colW:[2.5,5.4,4.23],rowH:.62,fontSize:15,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.04,.12,.04,.12],objectName:'Roadmap table'});
-  T(s,[{text:'After the prototype: ',options:{bold:true}},{text:'bureau partnership, calibration on consented outcomes, regional languages, and AI-written explanations that may only restate numbers from the engine.'}],.6,5.75,12.13,.8,{fontSize:15}); }
+{ const s = slide('The prototype is built; real-world proof comes next', 'Status in December 2026.');
+  s.addTable([[th('Phase'),th('What it covers'),th('Status')],
+   ['1. Foundation','Accounts, consent, retention, synthetic reports, PostgreSQL','Built'],
+   ['2. Engine','Factor scores, three weight sets, allocator, reporting dates','Built, matches this deck'],
+   ['3. Journey','Overview, simulator, ranked plan, disputes, result check, home loan','Built, tested in a browser'],
+   ['4. Pilot','Hosting, manual accessibility review, user interviews','Next'],
+   ['5. Real data','Bureau partner, legal review, calibration on consented outcomes','Needs a licensed partner']].map((r,i)=>i?[{text:r[0],options:{bold:true,color:GRN}},r[1],{text:r[2],options:{bold:i<4}}]:r),
+   {x:.6,y:1.65,w:12.13,colW:[2.2,6.4,3.53],rowH:.62,fontSize:15,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.04,.12,.04,.12],objectName:'Roadmap table'});
+  T(s,[{text:'Later: ',options:{bold:true}},{text:'payment reminders, regional languages, and AI-written explanations that may only restate numbers from the engine.'}],.6,5.75,12.13,.8,{fontSize:15}); }
 
 { const s = slide('Success means verified improvement, not app opens', 'Metrics are proposals. Baselines come from the pilot.');
   box(s,.6,1.65,5.2,4.9,PINE);
@@ -231,7 +226,7 @@ sec('Plan');
 
 { const s = pres.addSlide({ masterName:'DARK', sectionTitle:section }); s._dark=true;
   s.addText('Rank the action, time it, prove it', { placeholder:'title' });
-  s.addText('Next: a working full-stack prototype that reproduces every number in this deck.', { placeholder:'body' });
+  s.addText('The working prototype reproduces every estimate in this deck. Its tests check them.', { placeholder:'body' });
   T(s,'Raj Mehta  |  Full-stack intern assignment',.8,6.5,6.5,.4,{color:LINE,fontSize:14});
   [['Rank','Free, high-impact fixes come before spending cash'],['Time','Payments land before the bureau reporting date'],['Prove','Each estimate is checked against the next report']].forEach(([a,b],i)=>{ const y=1.75+i*1.45; dot(s,String(i+1),8.1,y,.8,GOLD,INK,24); T(s,[{text:a,options:{bold:true,fontSize:22,color:W,breakLine:true}},{text:b,options:{fontSize:16,color:LINE}}],9.2,y-.05,3.5,1.15); }); }
 
