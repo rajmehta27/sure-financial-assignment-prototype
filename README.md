@@ -4,6 +4,8 @@ A working prototype that helps people improve their credit score. It reads a cre
 
 Built for a full-stack intern assignment. All borrowers and lenders are made up.
 
+**[Try the live demo](https://scorepath-demo.onrender.com)**. It sleeps when idle, so the first load can take about a minute.
+
 ![Simulator showing an estimate of 803 to 816](docs/screenshots/what-if.png)
 
 - [Presentation (PPTX)](deck/ScorePath_Credit_Score_Solution.pptx) and [PDF](deck/ScorePath_Credit_Score_Solution.pdf)

@@ -5,8 +5,7 @@ const OUT = process.env.OUT || 'ScorePath_Credit_Score_Solution.pptx';
 const THEME = { name: 'ScorePath', headFontFace: 'Calibri', bodyFontFace: 'Calibri', colors: {
   dk1:'10231F', lt1:'FFFFFF', dk2:'0B3F39', lt2:'EEF4F1', accent1:'0E7C66', accent2:'F0A202',
   accent3:'C8415A', accent4:'7FB8A4', accent5:'52665F', accent6:'C9DDD5', hlink:'0E7C66', folHlink:'52665F' } };
-const pres = new pptxgen(); pres.layout = 'LAYOUT_WIDE'; // The live link appears only when the build is given an address: DEMO_URL=https://... node deck/build.js
-const DEMO_URL = process.env.DEMO_URL;
+const pres = new pptxgen(); pres.layout = 'LAYOUT_WIDE'; const DEMO_URL = 'https://scorepath-demo.onrender.com';
 const CODE_URL = 'https://github.com/rajmehta27/sure-financial-assignment-prototype';
 pres.subject = 'Credit score improvement platform';
 pres.title = 'ScorePath: a credit score improvement platform';
@@ -171,7 +170,7 @@ sec('Prototype and engineering');
     s.addImage({path:`${__dirname}/../docs/screenshots/${f}.png`,x,y:1.75,w:2.8,h:3.167,altText:alt,objectName:`Screenshot ${i+1}`});
     s.addShape(S.rect,{x,y:1.75,w:2.8,h:3.167,fill:{color:W,transparency:100},line:{color:LINE,width:1},objectName:`Frame ${i+1}`});
     dot(s,String(i+1),x,5.25,.45); T(s,c,x+.6,5.22,2.15,.8,{fontSize:15,bold:true}); });
-  if (DEMO_URL) T(s,[{text:'Try it live: ',options:{bold:true}},{text:DEMO_URL.replace('https://',''),options:{hyperlink:{url:DEMO_URL}}},{text:'     Code: ',options:{bold:true}},{text:CODE_URL.replace('https://',''),options:{hyperlink:{url:CODE_URL}}}],.6,6.25,12.13,.4,{fontSize:16}); }
+  T(s,[{text:'Try it live: ',options:{bold:true}},{text:DEMO_URL.replace('https://',''),options:{hyperlink:{url:DEMO_URL}}},{text:'     Code: ',options:{bold:true}},{text:CODE_URL.replace('https://',''),options:{hyperlink:{url:CODE_URL}}}],.6,6.25,12.13,.4,{fontSize:16}); }
 
 { const s = slide('A modular monolith keeps the engine pure and bureaus swappable', 'Architecture as built. A licensed bureau connection is future work.',
    'Why a monolith: one developer, one deployable, clear module boundaries. Modules can be split out later if load requires it.');
@@ -217,8 +216,8 @@ sec('Plan');
   s.addTable([[th('Phase'),th('What it covers'),th('Status')],
    ['1. Foundation','Accounts, consent, retention, synthetic reports, PostgreSQL','Built'],
    ['2. Engine','Factor scores, three weight sets, allocator, reporting dates','Built, matches this deck'],
-   ['3. Journey','Overview, simulator, ranked plan, disputes, result check, home loan','Built, tested in a browser'],
-   ['4. Pilot','Hosting, manual accessibility review, user interviews','Next'],
+   ['3. Journey','Overview, simulator, ranked plan, disputes, result check, home loan','Built, tested and live online'],
+   ['4. Pilot','Manual accessibility review, user interviews','Next'],
    ['5. Real data','Bureau partner, legal review, calibration on consented outcomes','Needs a licensed partner']].map((r,i)=>i?[{text:r[0],options:{bold:true,color:GRN}},r[1],{text:r[2],options:{bold:i<4}}]:r),
    {x:.6,y:1.65,w:12.13,colW:[2.2,6.4,3.53],rowH:.62,fontSize:15,color:INK,valign:'middle',border:{type:'solid',pt:.75,color:LINE},margin:[.04,.12,.04,.12],objectName:'Roadmap table'});
   T(s,[{text:'Later: ',options:{bold:true}},{text:'payment reminders, regional languages, and AI-written explanations that may only restate numbers from the engine.'}],.6,5.75,12.13,.8,{fontSize:15}); }
