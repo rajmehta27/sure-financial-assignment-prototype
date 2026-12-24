@@ -138,9 +138,9 @@ export default function WhatIf() {
         </summary>
         <p className="mt-2 text-muted">
           CIBIL’s formula is not public. We run your changes through three published sets of factor
-          weights (myFICO, BankBazaar and Paytm) and show the lowest and highest result. The curves
-          inside each factor are our own assumptions, and we hold everything else constant. The real
-          change could fall outside the range.
+          weights (Bajaj Finserv, BankBazaar and Paytm) and show the lowest and highest result. The
+          curves inside each factor are our own assumptions, and we hold everything else constant.
+          The real change could fall outside the range.
         </p>
       </details>
     </>

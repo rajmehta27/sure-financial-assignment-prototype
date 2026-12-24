@@ -78,7 +78,7 @@ sec('Problem and opportunity');
    ['What is it worth?','Points are abstract. A lower EMI is not.']]
    .forEach(([a,b],i)=>{ const y=2.4+i*1.05; dot(s,'?',6.6,y,.42,GOLD,INK,15); T(s,[{text:a,options:{bold:true,fontSize:16,breakLine:true}},{text:b,options:{fontSize:14,color:MUT}}],7.25,y-.05,5.45,.95); }); }
 
-{ const s = slide('With four reporting dates a month, feedback can arrive in weeks', 'Sources 2 and 3: RBI Amendment Directions, 4 December 2025, as summarised by SCC Online and Taxmann. Confirm final text before production use.',
+{ const s = slide('With four reporting dates a month, feedback can arrive in weeks', 'Sources 2 and 3: RBI Amendment Directions, 4 December 2025, in force from 1 July 2026. Confirm the full text before production use.',
    'RBI pages were not reachable while preparing this deck, so these points come from legal and tax publishers that summarise the directions.');
   box(s,.6,1.65,12.13,2.75,MIST);
   T(s,'One month under the rules in force since 1 July 2026',.9,1.82,8,.35,{bold:true,fontSize:16});
@@ -107,9 +107,9 @@ sec('Problem and opportunity');
     T(s,q,x+.3,2.6,3.25,.75,{italic:true,fontSize:16}); T(s,l.map((t,k)=>({text:t,options:{bullet:true,fontSize:15,breakLine:k<2,paraSpaceAfter:6}})),x+.3,3.55,3.3,1.5);
     T(s,[{text:'First milestone',options:{fontSize:12,color:MUT,breakLine:true}},{text:m,options:{fontSize:17,bold:true}}],x+.3,5.5,3.3,.8); }); }
 
-{ const s = slide('Published guides disagree on the weights, so any exact prediction is false precision', 'Sources 7, 8 and 9. CIBIL does not publish its formula. FICO weights are for the US. BankBazaar’s 25% “type and duration” split evenly by us. Paytm sums to 95%.');
+{ const s = slide('Indian guides disagree on the weights, so any exact prediction is false precision', 'Sources 7, 8 and 9. CIBIL does not publish its formula. Bajaj Finserv calls its weights approximate. BankBazaar’s 25% “type and duration” split evenly by us. Paytm sums to 95%.');
   const L=['Payment history','Utilisation','Length of history','Credit mix','New credit / other'];
-  s.addChart(pres.charts.BAR,[{name:'myFICO (US)',labels:L,values:[35,30,15,10,10]},{name:'BankBazaar',labels:L,values:[30,25,12.5,12.5,20]},{name:'Paytm',labels:L,values:[35,30,10,10,10]}],{x:.6,y:1.6,w:7.6,h:5.0,barDir:'col',barGrouping:'clustered',barGapWidthPct:45,chartColors:[PINE,GRN,GOLD],...chartText,catAxisLabelFontSize:12,showValue:false,showLegend:true,legendPos:'b',valAxisLabelFormatCode:'0"%"',valAxisMinVal:0,valAxisMaxVal:40,valAxisMajorUnit:10,showTitle:true,title:'Published factor weights',titleFontFace:'+mn-lt',titleFontSize:14,titleColor:INK,altText:'Three sets of published factor weights'});
+  s.addChart(pres.charts.BAR,[{name:'Bajaj Finserv',labels:L,values:[35,30,15,10,10]},{name:'BankBazaar',labels:L,values:[30,25,12.5,12.5,20]},{name:'Paytm',labels:L,values:[35,30,10,10,10]}],{x:.6,y:1.6,w:7.6,h:5.0,barDir:'col',barGrouping:'clustered',barGapWidthPct:45,chartColors:[PINE,GRN,GOLD],...chartText,catAxisLabelFontSize:12,showValue:false,showLegend:true,legendPos:'b',valAxisLabelFormatCode:'0"%"',valAxisMinVal:0,valAxisMaxVal:40,valAxisMajorUnit:10,showTitle:true,title:'Published factor weights',titleFontFace:'+mn-lt',titleFontSize:14,titleColor:INK,altText:'Three sets of published factor weights'});
   T(s,[hd('What they agree on',GRN,20),{text:'Payment history matters most and utilisation comes second.',options:{fontSize:16}}],8.7,1.75,4.03,1.4);
   T(s,[hd('Where they differ',RED,20),{text:'New credit ranges from 10% to 20%. That alone can change which action ranks first.',options:{fontSize:16}}],8.7,3.3,4.03,1.4);
   T(s,[hd('Our design response',INK,20),{text:'Run all three and show the spread as a range. The real bureau score stays the anchor.',options:{fontSize:16}}],8.7,4.95,4.03,1.5); }
@@ -136,7 +136,7 @@ sec('Engine');
   const cols=[['Report data',['Late payments and age','Balance and limit per card','Age of accounts','Secured and unsecured','Enquiries, last 6 months'],MIST,INK],['Factor score, 0 to 1',['Late mark fades with time','Utilisation curve, 0 to 100%','Average age ÷ 7 years','Both types 1.0, one type 0.5','Minus 0.15 per enquiry'],LINE,INK]];
   cols.forEach(([t,l,f,c],i)=>{ const x=.6+i*3.45; T(s,t,x,1.65,2.95,.35,{bold:true,fontSize:16}); l.forEach((q,k)=>{ node(s,q,x,2.12+k*.56,2.95,.46,f,c,14); if(!i) arrow(s,x+2.99,2.35+k*.56,x+3.41,2.35+k*.56,SAGE); }); });
   T(s,'Weight sets',7.5,1.65,2.2,.35,{bold:true,fontSize:16});
-  ['myFICO','BankBazaar','Paytm'].forEach((q,k)=>{ node(s,q,7.5,2.4+k*.8,2.2,.55,GRN,W,15,{bold:true}); arrow(s,9.74,2.675+k*.8,10.26,3.475,SAGE); });
+  ['Bajaj Finserv','BankBazaar','Paytm'].forEach((q,k)=>{ node(s,q,7.5,2.4+k*.8,2.2,.55,GRN,W,15,{bold:true}); arrow(s,9.74,2.675+k*.8,10.26,3.475,SAGE); });
   arrow(s,7.04,3.475,7.46,3.475,SAGE);
   node(s,[{text:'Lowest to highest',options:{bold:true,fontSize:16,breakLine:true}},{text:'change across the three sets',options:{fontSize:13}}],10.3,2.85,2.43,1.25,PINE,W);
   box(s,.6,5.2,7.45,1.4,MIST);
@@ -157,7 +157,7 @@ sec('Engine');
   [['How it works','An exact knapsack solver covers every ₹500 split. Minimum dues are always covered first, because a missed due hurts most.'],['What we learned','How much is paid matters far more than how it is split. We tested our own idea and scaled it back.'],['What the user sees','A suggested split, plus a note when paying the highest-interest card first would save more money.']]
    .forEach(([a,b],i)=>T(s,[hd(a,GRN),{text:b,options:{fontSize:15}}],.6+i*4.14,4.85,3.8,1.75)); }
 
-{ const s = slide('A wrong entry has a legal deadline, and ScorePath runs the clock', 'Source 4: RBI framework on compensation for delayed updating of credit information, October 2023, as reported by Taxmann, Business Today and Probe42.');
+{ const s = slide('A wrong entry has a legal deadline, and ScorePath runs the clock', 'Source 4: RBI framework on compensation for delayed updating of credit information, 26 October 2023.');
   box(s,.6,1.65,12.13,2.6,MIST); s.addShape(S.line,{x:2.0,y:2.8,w:9.3,h:0,line:{color:SAGE,width:3},objectName:'Dispute line'});
   [[2.0,'Day 0','Complaint filed',GRN,W],[5.8,'Day 21','Lender must send corrected data',GOLD,INK],[8.4,'Day 30','Deadline to resolve',RED,W],[11.3,'After','₹100 for each day of delay',PINE,W]].forEach(([x,a,b,c,tc],i)=>{ dot(s,String(i+1),x-.24,2.56,.48,c,tc,15); const tx=x-1.15; T(s,a,tx,2.05,2.3,.35,{align:'center',bold:true,fontSize:16}); T(s,b,tx,3.2,2.3,.7,{align:'center',fontSize:14}); });
   [['Detect','Rules flag duplicate accounts, closed loans still shown open, balances above the limit, and late marks the user does not recognise.'],['Draft','A letter is filled in from the account data. The user confirms every fact before sending. We never dispute correct entries.'],['Track','Day 21 and day 30 dates, the compensation due so far, and the route to the RBI Ombudsman.']]
@@ -237,11 +237,11 @@ sec('Plan');
 { const s = slide('Sources', 'Read as search extracts in December 2026; original pages could not be opened from the build environment. Recheck key figures before quoting.');
   const src=[['TransUnion CIBIL newsroom, credit monitoring report, March 2026','https://newsroom.transunioncibil.com/credit-monitoring-goes-mainstream-183-million-indians-now-self-monitor-their-cibil-score/'],
    ['SCC Online, RBI amendments to credit information reporting','https://www.scconline.com/blog/post/2025/12/06/rbi-amendment-directions-to-credit-information-reporting-acuuracy/'],
-   ['Taxmann, weekly credit data submission','https://www.taxmann.com/post/blog/rbi-amends-credit-information-reporting-directions-to-mandate-weekly-credit-data-submission'],
-   ['Taxmann, ₹100 a day compensation','https://www.taxmann.com/post/blog/rbi-mandates-cis-cics-to-compensate-complainants-with-rs-100-per-day-if-complaints-remain-unresolved-beyond-30-days/'],
+   ['RBI, credit information reporting amendment, 4 December 2025','https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13189'],
+   ['RBI, ₹100 a day compensation framework, 26 October 2023','https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12554'],
    ['Finfod, home loan interest rates, 21 December 2026','https://www.finfod.com/rates/home-loan-interest-rates'],
    ['Sure, home loan platform and blog','https://www.sure.financial/'],
-   ['myFICO, what is in your credit score','https://www.myfico.com/credit-education/credit-scores'],
+   ['Bajaj Finserv, how to calculate CIBIL score for a home loan','https://www.bajajfinserv.in/how-to-calculate-cibil-score-for-home-loan'],
    ['BankBazaar, CIBIL score calculation','https://www.bankbazaar.com/cibil/cibil-score-calculation.html'],
    ['Paytm, how the CIBIL score is calculated','https://paytm.com/blog/credit-score/how-cibil-score-is-calculated-key-factors-determining-your-creditworthiness-2/'],
    ['OneScore, Google Play listing','https://play.google.com/store/apps/details?id=tech.fplabs.score&hl=en_IN'],

@@ -5,11 +5,12 @@ import type { Account, Changes, CreditReport, FactorKey, Factors, Range } from '
 export const ENGINE_VERSION = '1.0.0';
 
 /**
- * CIBIL does not publish its formula. These are three published guides, and the spread between
+ * CIBIL does not publish its formula. These are three guides published in India, and the spread between
  * them is what we show the user. See the sources slide in the deck.
  */
 export const WEIGHT_SETS: Record<string, Factors> = {
-  myFICO: { payments: 0.35, utilisation: 0.3, age: 0.15, mix: 0.1, newCredit: 0.1 },
+  // Bajaj Finserv calls these figures approximate.
+  BajajFinserv: { payments: 0.35, utilisation: 0.3, age: 0.15, mix: 0.1, newCredit: 0.1 },
   // "Credit type and duration" is published as one 25% factor. Splitting it evenly is our choice.
   BankBazaar: { payments: 0.3, utilisation: 0.25, age: 0.125, mix: 0.125, newCredit: 0.2 },
   // Published figures add up to 95%, so they are scaled to 100%.

@@ -2,7 +2,7 @@
 // It does NOT reproduce the CIBIL score (that formula is proprietary). It estimates the
 // change in score from an action, under three published weight sets, and reports the spread.
 const WEIGHTS = {
-  myFICO:     { pay: .35, util: .30, age: .15, mix: .10, fresh: .10 },
+  BajajFinserv: { pay: .35, util: .30, age: .15, mix: .10, fresh: .10 },
   // "credit type and duration" 25% is split evenly between mix and age (our assumption)
   BankBazaar: { pay: .30, util: .25, age: .125, mix: .125, fresh: .20 },
   // published figures add to 95%, so they are normalised
