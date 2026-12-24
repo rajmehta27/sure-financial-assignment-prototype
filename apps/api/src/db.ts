@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import pg from 'pg';
+import { createEmbeddedDb } from './embedded.ts';
 
 // Return DATE columns as plain YYYY-MM-DD strings, not local-time Date objects.
 pg.types.setTypeParser(pg.types.builtins.DATE, (value) => value);
@@ -8,7 +9,9 @@ pg.types.setTypeParser(pg.types.builtins.INT8, Number);
 export type Db = pg.Pool;
 export type Queryable = pg.Pool | pg.PoolClient;
 
+/** Pass `embedded` instead of a connection string to run without a database server. */
 export function createDb(connectionString: string): Db {
+  if (connectionString === 'embedded') return createEmbeddedDb();
   const db = new pg.Pool({ connectionString, max: 10 });
   // Without a listener, losing an idle connection (a database restart) would crash the process.
   // The pool replaces the connection by itself, so logging is enough.

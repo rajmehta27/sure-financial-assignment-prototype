@@ -28,3 +28,13 @@ USER node
 WORKDIR /app/apps/web
 EXPOSE 3000
 CMD ["node", "node_modules/next/dist/bin/next", "start", "-p", "3000"]
+
+# Web app and API in one container, for a free public demo. See render.yaml.
+FROM base AS demo
+COPY apps apps
+COPY scripts scripts
+RUN node scripts/demo.mjs --build-only
+USER node
+ENV PORT=3000
+EXPOSE 3000
+CMD ["node", "scripts/demo.mjs"]

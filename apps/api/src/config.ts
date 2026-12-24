@@ -4,6 +4,7 @@ const Env = z.object({
   DATABASE_URL: z.string().min(1),
   APP_KEY: z.string().regex(/^[0-9a-f]{64}$/i, 'APP_KEY must be 32 bytes as hex'),
   WEB_ORIGIN: z.url().default('http://localhost:3000'),
+  HOST: z.string().default('0.0.0.0'),
   PORT: z.coerce.number().default(4000),
   TRUST_PROXY: z.stringbool().default(false),
   /** General requests per minute from one address. Sign-in has its own tighter limit. */

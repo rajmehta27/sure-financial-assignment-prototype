@@ -9,6 +9,22 @@ Built for a full-stack intern assignment. All borrowers and lenders are made up.
 - [Presentation (PPTX)](deck/ScorePath_Credit_Score_Solution.pptx) and [PDF](deck/ScorePath_Credit_Score_Solution.pdf)
 - [Design notes and limits](docs/PLAN.md)
 
+## Show it in one step
+
+Install [Node.js 22 or later](https://nodejs.org), then double-click `start-demo.bat` (Windows) or `start-demo.command` (Mac). On Linux, run:
+
+```bash
+./start-demo.command
+```
+
+No database or Docker needed. The data lives in memory and is gone when you close the window. See [how to show it](docs/DEMO.md).
+
+## Put it online for free
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rajmehta27/sure-financial-assignment-prototype/tree/claude/affectionate-shannon-ormtvg)
+
+Sign in with GitHub and approve. `render.yaml` sets up the app and its database. Free services sleep when idle, so open the link a few minutes before you share it.
+
 ## Run it with Docker
 
 ```bash
@@ -40,15 +56,6 @@ set -a; source .env; set +a; pnpm dev
 ```
 
 The API creates its own tables when it starts.
-
-## Demo path
-
-1. Try the demo, agree, and choose **Asha**.
-2. Overview points out a loan that is listed twice.
-3. In **What if?**, set cash to ₹40,000, applications to 0, and tick the error. The estimate is 803 to 816.
-4. In **My plan**, build the plan and mark the card payment done.
-5. Choose **Prepare the letter** and file the dispute. Use a date over 30 days ago to see the compensation counter.
-6. Back in **My plan**, simulate the next report and compare the result with the estimate.
 
 ## Test it
 

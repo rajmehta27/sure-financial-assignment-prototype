@@ -1,6 +1,7 @@
 .git
 **/node_modules
 **/.next
+**/.next-demo
 .env
 deck
 docs
